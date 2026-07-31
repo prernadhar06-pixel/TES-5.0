@@ -1,0 +1,236 @@
+/* ============================================================
+   Schedule.css
+   ============================================================ */
+
+.schedule {
+  background: var(--color-bg);
+  position: relative;
+}
+
+.schedule::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 10%; right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-border), transparent);
+}
+
+/* ── Coming soon state ───────────────────────────────────────── */
+.schedule__tba {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-lg);
+  padding: var(--space-2xl) 0;
+}
+
+.schedule__tba-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-accent);
+  box-shadow: 0 0 20px rgba(255,69,0,0.2);
+  animation: float 3s ease-in-out infinite;
+}
+
+.schedule__tba-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.schedule__tba-desc {
+  color: var(--color-text-muted);
+  max-width: 440px;
+  line-height: 1.7;
+  font-size: 0.95rem;
+}
+
+/* ── Day tabs ────────────────────────────────────────────────── */
+.schedule__tabs {
+  display: flex;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-xl);
+  flex-wrap: wrap;
+}
+
+.schedule__tab {
+  padding: 8px 20px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  background: transparent;
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.schedule__tab--active {
+  background: var(--color-accent);
+  color: white;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 16px rgba(255,69,0,0.35);
+}
+
+.schedule__tab:not(.schedule__tab--active):hover {
+  border-color: rgba(255,255,255,0.2);
+  color: var(--color-text);
+}
+
+/* ── Timeline ────────────────────────────────────────────────── */
+.schedule__timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+  padding-left: 100px;
+}
+
+/* Vertical line */
+.schedule__timeline::before {
+  content: '';
+  position: absolute;
+  left: 80px;
+  top: 16px;
+  bottom: 16px;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    var(--color-border-accent) 10%,
+    var(--color-border-accent) 90%,
+    transparent
+  );
+}
+
+.schedule__item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-lg);
+  padding: var(--space-md) 0;
+  position: relative;
+  transition: background var(--transition-fast);
+}
+
+/* Time label */
+.schedule__item-time {
+  position: absolute;
+  left: -100px;
+  width: 88px;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--color-text-faint);
+  letter-spacing: 0.05em;
+  padding-top: 4px;
+}
+
+/* Dot on the line */
+.schedule__item-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--color-surface-3);
+  background: var(--color-bg);
+  position: absolute;
+  left: -6px;        /* centres on the timeline line at left:80px - 6px */
+  top: 20px;
+  flex-shrink: 0;
+  transition: border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.schedule__item:hover .schedule__item-dot {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 8px rgba(255,69,0,0.5);
+}
+
+/* Content card */
+.schedule__item-content {
+  flex: 1;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-md) var(--space-lg);
+  transition:
+    border-color var(--transition-base),
+    background var(--transition-base);
+}
+
+.schedule__item:hover .schedule__item-content {
+  border-color: var(--color-border-accent);
+  background: rgba(255,69,0,0.03);
+}
+
+.schedule__item-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.schedule__item-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.schedule__item-type-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.schedule__item-venue {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--color-text-faint);
+}
+
+.schedule__item-desc {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  margin-top: 4px;
+  line-height: 1.6;
+}
+
+/* ── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .schedule__timeline {
+    padding-left: 0;
+  }
+  .schedule__timeline::before {
+    left: 5px;
+  }
+  .schedule__item-time {
+    position: static;
+    width: auto;
+    text-align: left;
+    margin-bottom: 4px;
+    font-size: 0.65rem;
+  }
+  .schedule__item {
+    flex-direction: column;
+    gap: var(--space-sm);
+    padding-left: var(--space-lg);
+  }
+  .schedule__item-dot {
+    left: 0;
+    top: 6px;
+  }
+}

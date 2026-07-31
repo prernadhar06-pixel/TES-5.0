@@ -1,0 +1,213 @@
+/* ============================================================
+   EventHighlights.css
+   ============================================================ */
+
+.events {
+  background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-2) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Decorative bg glow */
+.events::before {
+  content: '';
+  position: absolute;
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 700px;
+  height: 400px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 69, 0, 0.06) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+/* ── Header row ──────────────────────────────────────────────── */
+.events__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: var(--space-2xl);
+  gap: var(--space-lg);
+  flex-wrap: wrap;
+}
+
+/* ── Card grid ───────────────────────────────────────────────── */
+.events__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+}
+
+/* ── Event card ──────────────────────────────────────────────── */
+.event-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl) var(--space-lg);
+  cursor: default;
+  overflow: hidden;
+  transition:
+    transform var(--transition-base),
+    border-color var(--transition-base),
+    box-shadow var(--transition-base),
+    background var(--transition-base);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.event-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--color-border-accent);
+  box-shadow: 0 0 40px rgba(255, 69, 0, 0.15), 0 12px 40px rgba(0,0,0,0.5);
+  background: rgba(255, 69, 0, 0.04);
+}
+
+/* Shine sweep on hover */
+.event-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    125deg,
+    transparent 40%,
+    rgba(255, 255, 255, 0.04) 50%,
+    transparent 60%
+  );
+  background-size: 300% 100%;
+  background-position: -300% center;
+  transition: background-position 0.7s ease;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.event-card:hover::before {
+  background-position: 300% center;
+}
+
+/* ── Feature card (Live Pitching centerpiece) ───────────────── */
+.event-card--feature {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 69, 0, 0.12) 0%,
+    rgba(255, 107, 0, 0.06) 60%,
+    rgba(255, 255, 255, 0.02) 100%
+  );
+  border-color: rgba(255, 69, 0, 0.3);
+  grid-column: span 1;
+}
+
+.event-card--feature:hover {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 60px rgba(255, 69, 0, 0.25), 0 16px 48px rgba(0,0,0,0.5);
+}
+
+/* ── Badge ───────────────────────────────────────────────────── */
+.event-card__badge {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: var(--color-accent-pale);
+  color: var(--color-accent);
+  border: 1px solid rgba(255, 69, 0, 0.2);
+}
+
+.event-card--feature .event-card__badge {
+  background: var(--color-accent);
+  color: white;
+  border-color: transparent;
+}
+
+/* ── Icon container ──────────────────────────────────────────── */
+.event-card__icon {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-accent);
+  transition:
+    background var(--transition-base),
+    transform var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+.event-card--feature .event-card__icon {
+  background: rgba(255, 69, 0, 0.15);
+  border-color: rgba(255, 69, 0, 0.3);
+}
+
+.event-card:hover .event-card__icon {
+  background: rgba(255, 69, 0, 0.12);
+  border-color: rgba(255, 69, 0, 0.3);
+  transform: scale(1.08);
+  box-shadow: 0 0 16px rgba(255, 69, 0, 0.3);
+}
+
+/* ── Title ───────────────────────────────────────────────────── */
+.event-card__title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-text);
+  line-height: 1.2;
+}
+
+/* ── Description ─────────────────────────────────────────────── */
+.event-card__desc {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  line-height: 1.65;
+  flex: 1;
+}
+
+/* ── Arrow hint ──────────────────────────────────────────────── */
+.event-card__arrow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--color-text-faint);
+  transition: color var(--transition-base), gap var(--transition-base);
+  margin-top: auto;
+  padding-top: var(--space-sm);
+}
+
+.event-card:hover .event-card__arrow {
+  color: var(--color-accent);
+  gap: 10px;
+}
+
+/* ── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .events__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .events__grid {
+    grid-template-columns: 1fr;
+  }
+  .events__header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
